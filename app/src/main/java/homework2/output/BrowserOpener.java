@@ -48,6 +48,14 @@ public class BrowserOpener {
         return false;
     }
 
+    /**
+     * Запасной способ открыть ссылку, если {@link Desktop} недоступен:
+     * запускает системную команду в зависимости от ОС
+     * ({@code rundll32} в Windows, {@code open} в macOS, {@code xdg-open} в Linux).
+     *
+     * @param uri адрес, который нужно открыть
+     * @return {@code true}, если команда запущена; {@code false}, если запустить её не удалось
+     */
     private boolean openWithSystemCommand(URI uri) {
         String os = System.getProperty("os.name", "").toLowerCase();
         String url = uri.toString();

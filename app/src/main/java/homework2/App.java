@@ -48,7 +48,8 @@ public class App {
     /** Главный цикл: запрос → поиск → просмотр результатов, пока пользователь не выйдет. */
     public void run() {
         out.println("Поиск по Википедии. Для выхода введите exit.");
-        while (true) {
+        //На случай прерывания
+        while (!Thread.currentThread().isInterrupted()) {
             String query;
             try {
                 query = input.readQuery();
@@ -72,6 +73,9 @@ public class App {
             out.println("Сетевая ошибка: не удалось связаться с Википедией (" + e.getMessage() + ").");
             return;
         } catch (InterruptedException e) {
+            /* После выброса исключения флаг прерывания снимается. 
+             * Для обработки прерывания кодом выше по стеку нужно восстановить флаг
+            */
             Thread.currentThread().interrupt();
             out.println("Запрос прерван.");
             return;

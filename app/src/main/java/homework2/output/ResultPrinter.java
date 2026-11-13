@@ -33,8 +33,8 @@ public class ResultPrinter {
         int to = Math.min(from + pageSize, results.size());
         for (int i = from; i < to; i++) {
             SearchResult result = results.get(i);
-            out.println("  " + (i + 1) + ". " + result.getTitle());
-            String snippet = result.getSnippet();
+            out.println("  " + (i + 1) + ". " + result.title());
+            String snippet = result.snippet();
             if (snippet != null && !snippet.isEmpty()) {
                 out.println("     " + truncate(snippet, SNIPPET_MAX_LENGTH));
             }

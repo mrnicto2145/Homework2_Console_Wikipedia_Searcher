@@ -55,25 +55,5 @@ public class WikiParser {
         return html.replaceAll("<[^>]+>", "").trim();
     }
 
-    // ----- Модель результата поиска -----
-    public static class SearchResult {
-        private final long pageId;
-        private final String title;
-        private final String snippet;
-
-        public SearchResult(long pageId, String title, String snippet) {
-            this.pageId = pageId;
-            this.title = title;
-            this.snippet = snippet;
-        }
-
-        public long getPageId() { return pageId; }
-        public String getTitle() { return title; }
-        public String getSnippet() { return snippet; }
-
-        @Override
-        public String toString() {
-            return "SearchResult{pageId=" + pageId + ", title='" + title + "', snippet='" + snippet + "'}";
-        }
-    }
+    public record SearchResult(long pageId, String title, String snippet) {}
 }

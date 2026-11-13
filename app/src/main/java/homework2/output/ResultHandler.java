@@ -87,11 +87,11 @@ public class ResultHandler {
     }
 
     private void openArticle(SearchResult result) {
-        if (result.getPageId() <= 0) {
+        if (result.pageId() <= 0) {
             printer.printMessage("У статьи нет pageid — открыть её не получится.");
             return;
         }
-        URI uri = browserOpener.articleUri(result.getPageId());
+        URI uri = browserOpener.articleUri(result.pageId());
         printer.printMessage("Открываю: " + uri);
         if (!browserOpener.open(uri)) {
             printer.printMessage("Не удалось запустить браузер. Скопируйте ссылку вручную:");
